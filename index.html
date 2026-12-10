@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#100817">
+
+    <title>Jimligim ortidagi haqiqat</title>
+
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+    <!-- Jonli 3D uslubidagi orqa fon -->
+    <canvas id="world"></canvas>
+
+    <div class="vignette"></div>
+
+    <!-- Ochilish sahnasi -->
+    <section id="intro" class="intro">
+
+        <div class="intro-label">
+            A LITTLE MESSAGE FOR YOU
+        </div>
+
+        <div class="envelope" id="envelope">
+
+            <svg viewBox="0 0 500 340">
+
+                <defs>
+
+                    <linearGradient id="glass"
+                        x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%"
+                              stop-color="#ffb0d8"
+                              stop-opacity=".19"/>
+                        <stop offset="100%"
+                              stop-color="#9d155b"
+                              stop-opacity=".08"/>
+                    </linearGradient>
+
+                    <linearGradient id="edge">
+                        <stop offset="0%"
+                              stop-color="#ffc1e0"/>
+                        <stop offset="50%"
+                              stop-color="#ff579f"/>
+                        <stop offset="100%"
+                              stop-color="#fff0f8"/>
+                    </linearGradient>
+
+                    <radialGradient id="seal">
+                        <stop offset="0%"
+                              stop-color="#ff99ce"/>
+                        <stop offset="100%"
+                              stop-color="#a11255"/>
+                    </radialGradient>
+
+                    <filter id="glow"
+                        x="-60%" y="-60%"
+                        width="220%" height="220%">
+                        <feGaussianBlur
+                            stdDeviation="4"
+                            result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+
+                </defs>
+
+                <!-- Konvert tanasi -->
+                <rect x="25" y="35"
+                      width="450" height="270"
+                      rx="7"
+                      fill="url(#glass)"
+                      stroke="url(#edge)"
+                      stroke-width="2.5"
+                      filter="url(#glow)"/>
+
+                <!-- Konvert chiziqlari -->
+                <path d="M25 305 L250 125 L475 305"
+                      fill="none"
+                      stroke="#ff92c5"
+                      stroke-width="1.5"/>
+
+                <!-- Yuqori qopqoq -->
+                <path id="flap"
+                      d="M25 35 Q250 325 475 35 Z"
+                      fill="url(#glass)"
+                      stroke="url(#edge)"
+                      stroke-width="2"/>
+
+                <text x="250" y="94"
+                      text-anchor="middle"
+                      fill="#ffe5f3"
+                      font-family="Georgia"
+                      font-size="23"
+                      letter-spacing="12">
+                    FOR YOU
+                </text>
+
+                <!-- Yurak shaklidagi muhr -->
+                <g id="heartSeal" filter="url(#glow)">
+
+                    <path d="
+                        M250 230
+                        C225 210 198 189 210 165
+                        C223 143 245 152 250 168
+                        C257 152 279 143 291 165
+                        C303 189 276 210 250 230 Z"
+                        fill="url(#seal)"
+                        stroke="#ffb4d8"
+                        stroke-width="2"/>
+
+                    <path d="
+                        M250 211
+                        C234 199 220 184 229 175
+                        C237 166 247 173 250 180
+                        C255 172 265 167 272 175
+                        C281 186 266 200 250 211 Z"
+                        fill="none"
+                        stroke="#fff0f8"
+                        stroke-width="1.6"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+        <button id="openBtn" class="open-button">
+            Ochish ♡ <span>⟶</span>
+        </button>
+
+        <p class="intro-hint">
+            Ayrim gaplar aytilish uchun vaqt kutadi...
+        </p>
+
+    </section>
+
+    <!-- Asosiy hikoya -->
+    <main id="story" class="story" hidden>
+
+        <header class="story-header">
+            <span>AYTILMAGAN SO‘ZLAR</span>
+            <span id="counter">01 / 01</span>
+        </header>
+
+        <div class="message-container">
+
+            <div id="message" class="message"
+                 aria-live="polite"></div>
+
+            <div class="ornament">
+                <i></i>
+                <span>♡</span>
+                <i></i>
+            </div>
+
+        </div>
+
+        <footer class="story-footer">
+
+            <div class="progress-track">
+                <div id="progress"></div>
+            </div>
+
+            <div class="controls">
+
+                <button id="prevBtn"
+                        aria-label="Oldingi matn">‹</button>
+
+                <button id="pauseBtn"
+                        aria-label="Pauza">Ⅱ</button>
+
+                <button id="nextBtn"
+                        aria-label="Keyingi matn">›</button>
+
+            </div>
+
+            <div id="dots" class="dots"></div>
+
+            <button id="replayBtn"
+                    class="replay-button" hidden>
+                ↻ Qayta o‘qish
+            </button>
+
+        </footer>
+
+    </main>
+
+    <script src="javaskribe.js"></script>
+
+</body>
+</html>

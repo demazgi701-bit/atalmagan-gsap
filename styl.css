@@ -1,0 +1,490 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff8fc4;
+    --white: #ffe8f4;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #100817;
+    color: var(--white);
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+/* ORQA FON */
+
+#world {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 25%,
+        rgba(7, 0, 15, .15) 65%,
+        rgba(7, 0, 15, .72) 100%
+    );
+}
+
+/* OCHILISH */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(74, 11, 48, .12),
+        rgba(8, 2, 14, .72)
+    );
+    transition: opacity 1.3s ease;
+}
+
+.intro.disappear {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: rgba(255, 215, 240, .65);
+    margin-bottom: 25px;
+    animation: fadeIn 2s ease both;
+    text-align: center;
+}
+
+.envelope {
+    width: min(78vw, 480px);
+    position: relative;
+    animation: floating 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px #f9329366);
+}
+
+.envelope svg {
+    width: 100%;
+    overflow: visible;
+    display: block;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -17px;
+    height: 25px;
+    background: #ff42a5;
+    filter: blur(30px);
+    opacity: .55;
+    border-radius: 50%;
+}
+
+.envelope.opening {
+    animation: dissolve 1.7s ease forwards;
+}
+
+.envelope.opening #flap {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: flapOpen .8s ease forwards;
+}
+
+@keyframes flapOpen {
+    to {
+        transform: scaleY(-.7);
+        opacity: .25;
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes dissolve {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    35% {
+        opacity: .85;
+        transform: scale(1.07);
+        filter: brightness(2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(15px);
+    }
+}
+
+/* OCHISH TUGMASI */
+
+.open-button {
+    position: relative;
+    padding: 15px 38px;
+    margin-top: 26px;
+    border-radius: 50px;
+    border: 1px solid #ffb4d9;
+    background: rgba(255, 130, 195, .07);
+    color: #fff0f8;
+    font-size: 17px;
+    letter-spacing: 2px;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 0 15px #ff4ca755,
+        inset 0 0 13px #ff4ca722;
+    transition: .4s;
+}
+
+.open-button span {
+    margin-left: 16px;
+}
+
+.open-button:hover {
+    background: #ff74b533;
+    box-shadow: 0 0 35px #ff4ca788;
+    transform: scale(1.04);
+}
+
+.open-button:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-hint {
+    margin-top: 32px;
+    color: #ffd5eb80;
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+    animation: fadeIn 3s ease both;
+}
+
+/* ASOSIY HIKOYA */
+
+.story {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 35px;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    animation: fadeIn 2s ease both;
+}
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffdeee99;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.message-container {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85%, 900px);
+    text-align: center;
+}
+
+/* SHAFFOF YOZUVLAR */
+
+.message {
+    position: relative;
+    font-size: clamp(21px, 3.5vw, 43px);
+    line-height: 1.6;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255, 235, 246, .94);
+    white-space: pre-line;
+
+    text-shadow:
+        0 0 8px rgba(255, 141, 204, .6),
+        0 0 25px rgba(255, 87, 160, .35),
+        0 2px 9px rgba(0, 0, 0, .95);
+}
+
+.message.animate {
+    animation: textAppear 1.65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.message.final-message {
+    font-size: clamp(25px, 4.4vw, 54px);
+    color: #fff0fa;
+}
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+        filter: blur(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* YURAK VA CHIZIQLAR */
+
+.ornament {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #ffd2e9;
+    animation: fadeIn 2.5s ease both;
+}
+
+.ornament i {
+    width: 85px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffbbda
+    );
+}
+
+.ornament i:last-child {
+    transform: rotate(180deg);
+}
+
+.ornament span {
+    font-size: 26px;
+    text-shadow: 0 0 16px #ff52a6;
+}
+
+/* PASTKI BOSHQARUV */
+
+.story-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.progress-track {
+    width: min(65vw, 400px);
+    height: 2px;
+    border-radius: 5px;
+    background: #ffffff22;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, #ff6cae, #ffe1f1
+    );
+    box-shadow: 0 0 12px #ff64b1;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.controls button {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid #ffd2e944;
+    background: #ffabd012;
+    color: #ffdeef;
+    font-size: 26px;
+    backdrop-filter: blur(6px);
+    transition: .3s;
+}
+
+.controls button:hover {
+    background: #ffabd033;
+    box-shadow: 0 0 16px #ff65af66;
+}
+
+.controls button:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+#pauseBtn {
+    font-size: 17px;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffdae944;
+    transition: .4s;
+}
+
+.dot.active {
+    background: #ff96cb;
+    width: 18px;
+    border-radius: 6px;
+    box-shadow: 0 0 9px #ff72b8;
+}
+
+.replay-button {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #ffb0d766;
+    border-radius: 25px;
+    color: #ffdeef;
+    font-size: 13px;
+}
+
+/* TELEFON UCHUN */
+
+@media (max-width: 600px) {
+
+    .story {
+        padding: 24px 18px;
+    }
+
+    .story-header {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .message-container {
+        width: 87%;
+        top: 45%;
+    }
+
+    .message {
+        font-size: clamp(19px, 5.6vw, 28px);
+        line-height: 1.55;
+    }
+
+    .intro-label {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .envelope {
+        width: 90vw;
+    }
+
+    .ornament {
+        margin-top: 22px;
+    }
+}
+
+@media (max-height: 500px) {
+    .story {
+        padding: 12px 20px;
+    }
+
+    .message {
+        font-size: clamp(17px, 3vw, 29px);
+        line-height: 1.35;
+    }
+
+    .message-container {
+        top: 43%;
+    }
+
+    .ornament {
+        margin-top: 10px;
+    }
+
+    .story-footer {
+        gap: 8px;
+    }
+
+    .envelope {
+        width: min(45vw, 310px);
+    }
+
+    .intro-label,
+    .intro-hint {
+        margin: 8px 0;
+    }
+
+    .open-button {
+        margin-top: 8px;
+        padding: 10px 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .envelope,
+    .message.animate,
+    .intro-label,
+    .intro-hint {
+        animation-duration: .15s;
+        animation-iteration-count: 1;
+    }
+}
